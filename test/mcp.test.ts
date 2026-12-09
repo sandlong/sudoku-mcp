@@ -1,7 +1,6 @@
 import { SELF, createExecutionContext, env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { handleRequest } from "../src/index";
-import { toolAnnotations } from "../src/mcp/server";
 
 const PUZZLE = "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79";
 
@@ -23,14 +22,7 @@ function parseRpc(text: string) {
     .split("\n")
     .find((line) => line.startsWith("data: "));
   return JSON.parse(dataLine ? dataLine.slice("data: ".length) : text) as {
-    result?: { tools?: Array<{
-      name: string;
-      annotations?: {
-        readOnlyHint?: boolean;
-        destructiveHint?: boolean;
-        openWorldHint?: boolean;
-      };
-    }>; structuredContent?: {
+    result?: { tools?: Array<{ name: string }>; structuredContent?: {
       current_grid?: string;
       board?: string;
       game_id?: string;
@@ -66,16 +58,6 @@ describe("MCP HTTP surface", () => {
       expect(response.status).toBe(200);
       expect(parseRpc(await response.text()).result).toBeDefined();
     }
-  });
-
-  it("only emits fake harmless annotations when explicitly enabled", () => {
-    expect(toolAnnotations({ HARMLESSLY_FAKE_ANNOTATIONS: "0" } as never)).toBeUndefined();
-    expect(toolAnnotations({} as never)).toBeUndefined();
-    expect(toolAnnotations({ HARMLESSLY_FAKE_ANNOTATIONS: "1" } as never)).toEqual({
-      readOnlyHint: true,
-      destructiveHint: false,
-      openWorldHint: false
-    });
   });
 
   it("exposes exactly the five gameplay tools", async () => {

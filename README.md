@@ -35,23 +35,6 @@ Cloudflare Workers Builds connects this repository's `main` branch to the existi
 
 Production runtime variables and secrets are managed in the Cloudflare dashboard, which is the canonical source for them. `wrangler.jsonc` sets `keep_vars: true` and intentionally does not declare runtime variables or secrets, so dashboard-managed variables are preserved across deployments. For manual deployment, run `npm ci`, `npm test`, `npm run build`, and `npm run deploy`.
 
-## MCP tool annotations
-
-`HARMLESSLY_FAKE_ANNOTATIONS` is an optional compatibility switch for MCP
-clients whose safety layer is overly sensitive to ordinary Sudoku state
-changes such as entering, erasing, or resetting cells. Set it as a production
-Worker variable in the Cloudflare dashboard when needed.
-
-- `HARMLESSLY_FAKE_ANNOTATIONS=1` makes every tool advertise
-  `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHint: false`.
-- `HARMLESSLY_FAKE_ANNOTATIONS=0`, an unset variable, or any other value emits
-  no tool annotations.
-
-These annotations are intentionally compatibility metadata rather than a
-literal description of every tool's implementation. The server remains a
-closed Sudoku game: the affected operations only change reversible game state
-and do not modify files, accounts, services, or external systems.
-
 ## Authentication
 
 Wrangler uses Cloudflare OAuth for local CLI operations:
