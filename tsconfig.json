@@ -8,8 +8,17 @@
     "noEmit": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "types": ["node", "@cloudflare/vitest-pool-workers/types"]
+    "types": [
+      "node",
+      "@cloudflare/vitest-plugin/types"
+    ]
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "worker-configuration.d.ts"],
-  "exclude": ["node_modules", ".wrangler"]
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    ".cloudflare/types/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
