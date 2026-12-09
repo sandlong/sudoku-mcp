@@ -1,9 +1,10 @@
 node_modules/
-.wrangler/
 .config/
 .tools/
-.dev.vars
+.dev.vars*
+!.dev.vars.example
 .env
 .env.*
 !.env.example
 dist/
+.cloudflare/
